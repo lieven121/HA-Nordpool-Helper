@@ -1,0 +1,180 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Nordpool Helper — select integration",
+        "description": "Choose the Nordpool integration instance this helper should fetch prices from.",
+        "data": {
+          "name": "Name",
+          "nordpool_entry_id": "Nordpool integration"
+        },
+        "data_description": {
+          "name": "A friendly name for this configuration entry.",
+          "nordpool_entry_id": "The Nordpool integration instance to source raw prices from."
+        }
+      },
+      "area": {
+        "title": "Nordpool Helper — select area",
+        "description": "Select the price area to use from this Nordpool integration.",
+        "data": {
+          "area": "Price area"
+        },
+        "data_description": {
+          "area": "The bidding zone / area whose prices you want to use (e.g. BE, NL, DE-LU)."
+        }
+      },
+      "settings": {
+        "title": "Nordpool Helper — price settings",
+        "description": "Configure the transformations applied to the raw Nordpool prices. The formula used is: **multiplier × EPEX DA (€/kWh) + fixed cost (€/kWh)**. The raw Nordpool price (€/MWh) is first normalized to €/kWh (divided by 1000). For example: 1.02 × EPEX DA (€/kWh) + 0.004 €/kWh.",
+        "data": {
+          "vat_percentage": "VAT %",
+          "multiplier": "Price multiplier ",
+          "fixed_cost_per_kwh": "Fixed cost per kWh",
+          "multiplier_injection": "Injection price multiplier",
+          "fixed_cost_per_kwh_injection": "Injection fixed cost per kWh",
+          "resolution": "Price resolution",
+          "extra_cost_entity": "Extra cost entity (optional)"
+        },
+        "data_description": {
+          "vat_percentage": "VAT percentage added on top of the price (e.g. 21 for 21 %).",
+          "multiplier": "Multiplier applied to the normalized EPEX DA price (in €/kWh, already divided by 1000) before VAT is applied. Example: 1.02.",
+          "fixed_cost_per_kwh": "Fixed cost added per kWh (in €/kWh) after applying the multiplier and VAT (e.g. grid fees). Example: 0.004 €/kWh.",
+          "multiplier_injection": "Multiplier applied to the normalized EPEX DA price (in €/kWh, already divided by 1000) for injection (feed-in) before VAT.",
+          "fixed_cost_per_kwh_injection": "Fixed cost added per kWh (in €/kWh) after applying the injection multiplier and VAT.",
+          "resolution": "Granularity of price slots returned by Nordpool (15 or 60 minutes).",
+          "extra_cost_entity": "A sensor entity whose state (in €/kWh) is added on top of the transformed price as an extra TOC cost (e.g. dynamic grid tariff)."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Nordpool Helper — integration",
+        "description": "Change the Nordpool integration instance this helper fetches prices from.",
+        "data": {
+          "nordpool_entry_id": "Nordpool integration"
+        },
+        "data_description": {
+          "nordpool_entry_id": "The Nordpool integration instance to source raw prices from."
+        }
+      },
+      "reconfigure_area": {
+        "title": "Reconfigure Nordpool Helper — area",
+        "description": "Change the price area.",
+        "data": {
+          "area": "Price area"
+        },
+        "data_description": {
+          "area": "The bidding zone / area whose prices you want to use (e.g. BE, NL, DE-LU)."
+        }
+      },
+      "reconfigure_settings": {
+        "title": "Reconfigure Nordpool Helper — price settings",
+        "description": "Update the transformations applied to the raw Nordpool prices. The formula used is: **multiplier × EPEX DA (€/kWh) + fixed cost (€/kWh)**. The raw Nordpool price (€/MWh) is first normalized to €/kWh (divided by 1000). For example: 1.02 × EPEX DA (€/kWh) + 0.004 €/kWh.",
+        "data": {
+          "vat_percentage": "VAT %",
+          "multiplier": "Price multiplier",
+          "fixed_cost_per_kwh": "Fixed cost per kWh",
+          "multiplier_injection": "Injection price multiplier",
+          "fixed_cost_per_kwh_injection": "Injection fixed cost per kWh",
+          "resolution": "Price resolution",
+          "extra_cost_entity": "Extra cost entity (optional)"
+        },
+        "data_description": {
+          "vat_percentage": "VAT percentage added on top of the price (e.g. 21 for 21 %).",
+          "multiplier": "Multiplier applied to the normalized EPEX DA price (in €/kWh, already divided by 1000) before VAT is applied. Example: 1.02.",
+          "fixed_cost_per_kwh": "Fixed cost added per kWh (in €/kWh) after applying the multiplier and VAT (e.g. grid fees). Example: 0.004 €/kWh.",
+          "multiplier_injection": "Multiplier applied to the normalized EPEX DA price (in €/kWh, already divided by 1000) for injection (feed-in) before VAT.",
+          "fixed_cost_per_kwh_injection": "Fixed cost added per kWh (in €/kWh) after applying the injection multiplier and VAT.",
+          "resolution": "Granularity of price slots returned by Nordpool (15 or 60 minutes).",
+          "extra_cost_entity": "A sensor entity whose state (in €/kWh) is added on top of the transformed price as an extra TOC cost (e.g. dynamic grid tariff)."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This configuration already exists.",
+      "no_nordpool_entries": "No Nordpool integration was found. Please set up the Nordpool integration first.",
+      "reconfigure_successful": "Configuration updated successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Update Nordpool Helper settings",
+        "description": "Update the transformations applied to the raw Nordpool prices. The formula used is: **multiplier × EPEX DA (€/kWh) + fixed cost (€/kWh)**. The raw Nordpool price (€/MWh) is first normalized to €/kWh (divided by 1000). For example: 1.02 × EPEX DA (€/kWh) + 0.004 €/kWh.",
+        "data": {
+          "vat_percentage": "VAT %",
+          "multiplier": "Price multiplier",
+          "fixed_cost_per_kwh": "Fixed cost per kWh",
+          "multiplier_injection": "Injection price multiplier",
+          "fixed_cost_per_kwh_injection": "Injection fixed cost per kWh",
+          "resolution": "Price resolution",
+          "extra_cost_entity": "Extra cost entity (optional)"
+        },
+        "data_description": {
+          "vat_percentage": "VAT percentage added on top of the price (e.g. 21 for 21 %).",
+          "multiplier": "Multiplier applied to the normalized EPEX DA price (in €/kWh, already divided by 1000) before VAT is applied. Example: 1.02.",
+          "fixed_cost_per_kwh": "Fixed cost added per kWh (in €/kWh) after applying the multiplier and VAT (e.g. grid fees). Example: 0.004 €/kWh.",
+          "multiplier_injection": "Multiplier applied to the normalized EPEX DA price (in €/kWh, already divided by 1000) for injection (feed-in) before VAT.",
+          "fixed_cost_per_kwh_injection": "Fixed cost added per kWh (in €/kWh) after applying the injection multiplier and VAT.",
+          "resolution": "Granularity of price slots returned by Nordpool (15 or 60 minutes).",
+          "extra_cost_entity": "A sensor entity whose state (in €/kWh) is added on top of the transformed price as an extra TOC cost (e.g. dynamic grid tariff)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_price": {
+        "name": "Current price"
+      },
+      "current_price_ct": {
+        "name": "Current price (ct)"
+      },
+      "current_price_injection": {
+        "name": "Current injection price"
+      },
+      "current_price_injection_ct": {
+        "name": "Current injection price (ct)"
+      },
+      "today_average": {
+        "name": "Today average price"
+      },
+      "today_average_ct": {
+        "name": "Today average price (ct)"
+      },
+      "today_average_injection": {
+        "name": "Today average injection price"
+      },
+      "today_average_injection_ct": {
+        "name": "Today average injection price (ct)"
+      },
+      "tomorrow_average": {
+        "name": "Tomorrow average price"
+      },
+      "tomorrow_average_ct": {
+        "name": "Tomorrow average price (ct)"
+      },
+      "tomorrow_average_injection": {
+        "name": "Tomorrow average injection price"
+      },
+      "tomorrow_average_injection_ct": {
+        "name": "Tomorrow average injection price (ct)"
+      }
+    },
+    "button": {
+      "refresh_prices": {
+        "name": "Refresh prices"
+      }
+    },
+    "event": {
+      "tomorrow_prices_available": {
+        "name": "Tomorrow prices available",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "tomorrow_prices_available": "Tomorrow prices available"
+            }
+          }
+        }
+      }
+    }
+  }
+}
